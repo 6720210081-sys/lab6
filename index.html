@@ -20,14 +20,13 @@
 <body>
   <header class="hud">
     <h1>แมว AR กับการ์ดไอเท็ม</h1>
-    <!-- app.js ใช้ id ทั้งสามด้านล่างเพื่ออัปเดตสถานะการ์ดและข้อความบนจอ -->
-    <p>แมว <b id="cat-status">ยังไม่พบ</b> · ไอเท็ม <b id="item-status">ยังไม่พบ</b></p>
+    <!-- app.js ใช้ id ด้านล่างเพื่ออัปเดตสถานะการ์ดและข้อความบนจอ -->
+    <p>แมว <b id="cat-status">ยังไม่พบ</b> · ไอเท็ม <b id="item-status">ยังไม่พบ</b> · Winter <b id="winter-status">ยังไม่พบ</b></p>
     <p id="message" role="status" aria-live="polite">กำลังเปิดกล้อง…</p>
   </header>
 
-  <!-- imageTargetSrc ชี้ไปที่ไฟล์ .mind ที่คอมไพล์ภาพทั้งสองใบไว้ด้วยกัน
-       maxTrack: 2 ให้ MindAR ติดตามสองใบพร้อมกันได้ ส่วนเงื่อนไขให้พลังอยู่ใน app.js -->
-  <a-scene mindar-image="imageTargetSrc: assets/cat-and-item.mind; maxTrack: 2"
+  <!-- imageTargetSrc รวมภาพเป้าหมายแมว ไอเท็ม และ Winter ไว้ในไฟล์เดียว -->
+  <a-scene mindar-image="imageTargetSrc: assets/cat-and-item-and-winter.mind; maxTrack: 3"
            color-space="sRGB" renderer="colorManagement: true"
            vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
     <!-- เตรียมไฟล์โมเดล GLB ไว้ให้ a-gltf-model เรียกผ่าน src="#cat-model" -->
@@ -40,27 +39,31 @@
     <a-light type="ambient" intensity="0.7"></a-light>
     <a-light type="directional" intensity="1.2" position="0.5 1 1.5"></a-light>
 
-    <!-- targetIndex: 0 คือภาพแรกที่คอมไพล์ การ์ดแมวเป็นจุดยึดของโมเดลและวงแหวน
-         app.js ฟัง targetFound และ targetLost ของการ์ดใบนี้ผ่าน id="cat-target" -->
+    <!-- แมวอยู่นอก target เพื่อให้เคลื่อนจากการ์ดแมวไปยังการ์ด Winter ได้ -->
+    <a-entity id="cat-runner" visible="false">
+      <a-gltf-model id="cat-visual" src="#cat-model" position="0 -0.3 0"
+                    scale="0.5 0.5 0.5"
+                    animation-mixer="clip: idle; loop: repeat"></a-gltf-model>
+    </a-entity>
+
+    <!-- targetIndex: 0 คือการ์ดแมว app.js ใช้ติดตามสถานะและวางวงแหวนบนการ์ด -->
     <a-entity id="cat-target" mindar-image-target="targetIndex: 0">
-      <!-- app.js ขยับกลุ่มนี้ขึ้นลง ให้แมวและวงแหวนเคลื่อนพร้อมกันบนการ์ด -->
+      <!-- วงแหวนเริ่มซ่อนอยู่ app.js แสดงเมื่อแมวได้พลัง -->
       <a-entity id="cat-motion">
-        <!-- position วางแมวเทียบกับจุดยึด, scale ย่อโมเดล และ idle คือคลิปที่เล่นวน -->
-        <a-gltf-model src="#cat-model" position="0 -0.3 0" scale="0.5 0.5 0.5"
-                      animation-mixer="clip: idle; loop: repeat"></a-gltf-model>
-        <!-- วงแหวนเริ่มซ่อนอยู่ app.js แสดงเฉพาะตอนแมวได้พลัง -->
         <a-ring id="power-ring" visible="false" position="0 0 0.025"
                 radius-inner="0.35" radius-outer="0.41"
                 material="shader: flat; color: #ffd04e; side: double"></a-ring>
       </a-entity>
     </a-entity>
 
-    <!-- targetIndex: 1 คือภาพที่สอง เพชรช่วยให้เห็นว่าระบบจับการ์ดปลาได้แล้ว
-         app.js ฟังเหตุการณ์ของการ์ดใบนี้ผ่าน id="item-target" -->
+    <!-- targetIndex: 1 คือการ์ดไอเท็ม app.js ใช้ติดตามสถานะของการ์ดใบนี้ -->
     <a-entity id="item-target" mindar-image-target="targetIndex: 1">
       <a-octahedron radius="0.12" position="0 0 0.12"
                     material="shader: flat; color: #ffb547"></a-octahedron>
     </a-entity>
+
+    <!-- targetIndex: 2 คือการ์ด Winter ซึ่งเป็นปลายทางของแมว -->
+    <a-entity id="winter-target" mindar-image-target="targetIndex: 2"></a-entity>
   </a-scene>
   <!-- โหลดหลังประกาศองค์ประกอบทั้งหมด app.js จึงหา id ได้และเชื่อมเหตุการณ์กับเงื่อนไข TODO -->
   <script src="app.js"></script>
