@@ -6,6 +6,7 @@ const catRunner = document.querySelector('#cat-runner');
 const catVisual = document.querySelector('#cat-visual');
 const catMotion = document.querySelector('#cat-motion');
 const powerRing = document.querySelector('#power-ring');
+const winterWoman = document.querySelector('#winter-woman');
 const catStatus = document.querySelector('#cat-status');
 const itemStatus = document.querySelector('#item-status');
 const winterStatus = document.querySelector('#winter-status');
@@ -49,8 +50,9 @@ function render() {
     catRunner.setAttribute('visible', false);
     catVisual.setAttribute('animation-mixer', 'clip: idle; loop: repeat');
   } else if (state.catSeen || movingToWinter || arrivedAtWinter) {
-    catRunner.setAttribute('visible', true);
+    catRunner.setAttribute('visible', !(arrivedAtWinter && state.winterSeen));
   }
+  winterWoman.setAttribute('visible', arrivedAtWinter && state.winterSeen);
 
   if (nextPowered !== powered) {
     powered = nextPowered;
@@ -70,6 +72,8 @@ function render() {
 
   if (movingToWinter) {
     message.textContent = 'แมวกำลังวิ่งไปหาการ์ด Winter!';
+  } else if (arrivedAtWinter && state.winterSeen) {
+    message.textContent = 'แมวแปลงร่างเป็นผู้หญิงผมดำแล้ว!';
   } else if (arrivedAtWinter) {
     message.textContent = 'แมวมาถึงการ์ด Winter แล้ว!';
   } else if (powered) {
@@ -128,6 +132,11 @@ function watchTarget(target, key) {
   // ติดตามการ์ดใบนี้ไม่ได้แล้ว ให้ตั้งสถานะเป็น false แล้วอัปเดตหน้าจอและพลังของแมว
   target.addEventListener('targetLost', () => {
     state[key] = false;
+    if (key === 'winterSeen') {
+      movingToWinter = false;
+      arrivedAtWinter = false;
+      catVisual.setAttribute('animation-mixer', 'clip: idle; loop: repeat');
+    }
     render();
   });
 }

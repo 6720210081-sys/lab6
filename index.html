@@ -32,6 +32,7 @@
     <!-- เตรียมไฟล์โมเดล GLB ไว้ให้ a-gltf-model เรียกผ่าน src="#cat-model" -->
     <a-assets>
       <a-asset-item id="cat-model" src="assets/cat.glb"></a-asset-item>
+      <img id="winter-woman-image" src="assets/winter-woman.png">
     </a-assets>
     <!-- ปิด look-controls เพื่อให้มุมมอง AR อิงกล้องและการติดตามภาพ -->
     <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
@@ -63,7 +64,10 @@
     </a-entity>
 
     <!-- targetIndex: 2 คือการ์ด Winter ซึ่งเป็นปลายทางของแมว -->
-    <a-entity id="winter-target" mindar-image-target="targetIndex: 2"></a-entity>
+    <a-entity id="winter-target" mindar-image-target="targetIndex: 2">
+      <a-image id="winter-woman" src="#winter-woman-image" visible="false"
+               width="0.75" height="1" position="0 0 0.035"></a-image>
+    </a-entity>
   </a-scene>
   <!-- โหลดหลังประกาศองค์ประกอบทั้งหมด app.js จึงหา id ได้และเชื่อมเหตุการณ์กับเงื่อนไข TODO -->
   <script src="app.js"></script>
