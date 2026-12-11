@@ -50,7 +50,7 @@ function render() {
     catRunner.setAttribute('visible', false);
     catVisual.setAttribute('animation-mixer', 'clip: idle; loop: repeat');
   } else if (state.catSeen || movingToWinter || arrivedAtWinter) {
-    catRunner.setAttribute('visible', !(arrivedAtWinter && state.winterSeen));
+    catRunner.setAttribute('visible', true);
   }
   winterWoman.setAttribute('visible', arrivedAtWinter && state.winterSeen);
 
@@ -73,7 +73,7 @@ function render() {
   if (movingToWinter) {
     message.textContent = 'แมวกำลังวิ่งไปหาการ์ด Winter!';
   } else if (arrivedAtWinter && state.winterSeen) {
-    message.textContent = 'แมวแปลงร่างเป็นผู้หญิงผมดำแล้ว!';
+    message.textContent = 'แมวมาถึง Winter แล้ว · ผู้หญิงผมดำปรากฏแล้ว!';
   } else if (arrivedAtWinter) {
     message.textContent = 'แมวมาถึงการ์ด Winter แล้ว!';
   } else if (powered) {
