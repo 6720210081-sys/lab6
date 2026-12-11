@@ -31,7 +31,7 @@
            vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
     <!-- เตรียมไฟล์โมเดล GLB ไว้ให้ a-gltf-model เรียกผ่าน src="#cat-model" -->
     <a-assets>
-      <a-asset-item id="cat-model" src="assets/cat.glb"></a-asset-item>
+      <a-asset-item id="cat-model" src="assets/cat-new.glb"></a-asset-item>
       <img id="winter-woman-image" src="assets/winter-woman.png">
     </a-assets>
     <!-- ปิด look-controls เพื่อให้มุมมอง AR อิงกล้องและการติดตามภาพ -->
@@ -43,7 +43,7 @@
     <!-- แมวอยู่นอก target เพื่อให้เคลื่อนจากการ์ดแมวไปยังการ์ด Winter ได้ -->
     <a-entity id="cat-runner" visible="false">
       <a-gltf-model id="cat-visual" src="#cat-model" position="0 -0.3 0"
-                    scale="0.5 0.5 0.5"
+                    scale="0.75 0.75 0.75"
                     animation-mixer="clip: idle; loop: repeat"></a-gltf-model>
     </a-entity>
 
